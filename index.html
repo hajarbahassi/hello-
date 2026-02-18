@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RIYAD AUTO PRESTIGE | Excellence & Héritage</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@700;900&family=Outfit:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { 
+            --red: #C8102E; --gold: #B4975A; --blue: #002349; 
+            --light: #ffffff; --dark: #0a0a0a;
+        }
+        
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Outfit', sans-serif; margin: 0; background: var(--light); color: var(--blue); overflow-x: hidden; }
+
+        /* Navigation */
+        nav { background: #fff; padding: 15px 5%; border-bottom: 2px solid var(--gold); position: sticky; top: 0; z-index: 1000; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .logo-text { font-family: 'Bodoni Moda', serif; font-size: 1.2rem; font-weight: 900; }
+        .logo-text span { font-size: 0.6rem; color: var(--red); letter-spacing: 2px; display: block; }
+
+        /* Hero */
+        .hero { height: 80vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1500') center/cover; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; text-align: center; }
+        .hero h1 { font-family: 'Bodoni Moda', serif; font-size: clamp(2.5rem, 8vw, 5rem); margin: 0; }
+
+        /* Sections */
+        .section-title { text-align: center; padding: 60px 0 30px; font-family: 'Bodoni Moda'; font-size: 2.5rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; padding: 0 5% 60px; }
+        
+        /* Cartes */
+        .card { background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08); cursor: pointer; border: 1px solid #eee; transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); border-color: var(--gold); }
+        .card img { width: 100%; height: 250px; object-fit: cover; }
+        .card-body { padding: 20px; text-align: center; }
+        .price { color: var(--red); font-weight: 800; font-size: 1.2rem; display: block; margin-top: 5px; }
+
+        /* Mode Vintage (Activé par le JS) */
+        .vintage-active { background: var(--dark) !important; color: white !important; transition: 0.8s; }
+        .vintage-active .card { background: #1a1a1a; border-color: #333; color: white; }
+        .vintage-active .section-title { color: var(--gold); }
+
+        /* Modal */
+        #booking-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 2000; align-items: center; justify-content: center; }
+        .modal-content { background: white; padding: 30px; border-radius: 15px; width: 90%; max-width: 400px; color: #000; position: relative; }
+        .modal-content input { width: 100%; padding: 12px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-wa { background: #25d366; color: white; border: none; width: 100%; padding: 15px; font-weight: 800; cursor: pointer; border-radius: 5px; margin-top: 10px; }
+
+        /* Ecran d'entrée */
+        #entry-screen { position: fixed; inset: 0; background: #000; z-index: 5000; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; }
+        .enter-btn { padding: 15px 35px; border: 2px solid var(--gold); color: var(--gold); background: transparent; cursor: pointer; font-size: 1.2rem; font-family: 'Bodoni Moda'; }
+
+        footer { background: #000; color: white; padding: 40px; text-align: center; }
+    </style>
+</head>
+<body>
+
+<div id="entry-screen">
+    <h1 style="font-family:'Bodoni Moda'">RIYAD AUTO PRESTIGE</h1>
+    <button class="enter-btn" onclick="startApp()">ENTRER AU SHOWROOM</button>
+</div>
+
+<audio id="music-jazz" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<audio id="music-vintage" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+</audio>
+
+<nav>
+    <div class="logo-text">RIYAD AUTO<span>PRESTIGE RABAT</span></div>
+    <div style="display:flex; gap:15px; font-weight:700; font-size:0.8rem;">
+        <a href="#modern" style="text-decoration:none; color:inherit;">MODERNE</a>
+        <a href="#vintage" style="text-decoration:none; color:inherit;">VINTAGE</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <p style="letter-spacing:5px; color:var(--gold)">CONCIERGERIE DE LUXE</p>
+    <h1>L'Élite à Rabat</h1>
+</div>
+
+<section id="modern">
+    <h2 class="section-title">Flotte Moderne</h2>
+    <div class="grid">
+        <div class="card" onclick="openBooking('Skoda Octavia Business')">
+            <img src="https://images.unsplash.com/photo-1606152424102-0caee462ca2a?auto=format&fit=crop&w=800" alt="Skoda">
+            <div class="card-body">
+                <h3>Skoda Octavia Business</h3>
+                <span class="price">700 DH / Jour</span>
+            </div>
+        </div>
+        <div class="card" onclick="openBooking('Ford Mustang GT')">
+            <img src="https://images.unsplash.com/photo-1584345604482-8135833951f9?auto=format&fit=crop&w=800" alt="Mustang">
+            <div class="card-body">
+                <h3>Ford Mustang GT V8</h3>
+                <span class="price">1200 DH / Jour</span>
+            </div>
+        </div>
+        <div class="card" onclick="openBooking('BMW M-Sport')">
+            <img src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=800" alt="BMW">
+            <div class="card-body">
+                <h3>BMW M-Sport Luxe</h3>
+                <span class="price">900 DH / Jour</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="vintage">
+    <h2 class="section-title">Collection Héritage</h2>
+    <div class="grid">
+        <div class="card" onclick="openBooking('Mercedes S-Class W140')">
+            <img src="https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=800" alt="Mercedes">
+            <div class="card-body">
+                <h3>Mercedes S-Class W140</h3>
+                <span class="price">1500 DH / Jour</span>
+            </div>
+        </div>
+        <div class="card" onclick="openBooking('Pack Mariage Classique')">
+            <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=800" alt="Mariage">
+            <div class="card-body">
+                <h3>Pack Mariage Héritage</h3>
+                <span class="price">Sur Devis</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 RIYAD AUTO PRESTIGE - Hay Riad, Rabat</p>
+</footer>
+
+<div id="booking-modal">
+    <div class="modal-content">
+        <span onclick="closeModal()" style="float:right; cursor:pointer; font-size:20px;">&times;</span>
+        <h2 id="car-name-display" style="font-family:'Bodoni Moda'">Réserver</h2>
+        <label>Dates de location (Calendrier) :</label>
+        <input type="date" id="date-start">
+        <input type="date" id="date-end">
+        <input type="text" id="user-name" placeholder="Votre Nom Complet">
+        <button class="btn-wa" onclick="sendWA()">VALIDER SUR WHATSAPP</button>
+    </div>
+</div>
+
+<script>
+    const jazz = document.getElementById('music-jazz');
+    const vintage = document.getElementById('music-vintage');
+    let currentCar = "";
+
+    function startApp() {
+        document.getElementById('entry-screen').style.display = 'none';
+        jazz.play();
+    }
+
+    // Changement de musique au scroll
+    window.onscroll = function() {
+        const vintageSection = document.getElementById('vintage');
+        const scrollPos = window.scrollY + 250;
+
+        if (scrollPos > vintageSection.offsetTop) {
+            document.body.classList.add('vintage-active');
+            jazz.pause();
+            if(vintage.paused) vintage.play();
+        } else {
+            document.body.classList.remove('vintage-active');
+            vintage.pause();
+            if(jazz.paused && document.getElementById('entry-screen').style.display === 'none') jazz.play();
+        }
+    };
+
+    function openBooking(car) {
+        currentCar = car;
+        document.getElementById('car-name-display').innerText = car;
+        document.getElementById('booking-modal').style.display = 'flex';
+    }
+
+    function closeModal() {
+        document.getElementById('booking-modal').style.display = 'none';
+    }
+
+    function sendWA() {
+        const name = document.getElementById('user-name').value;
+        const start = document.getElementById('date-start').value;
+        const end = document.getElementById('date-end').value;
+
+        if(!name || !start || !end) {
+            alert("Veuillez remplir toutes les informations.");
+            return;
+        }
+
+        const message = `Bonjour Riyad Auto Prestige, je suis ${name}. Je souhaite réserver la ${currentCar} du ${start} au ${end}.`;
+        window.open(`https://wa.me/212628875855?text=${encodeURIComponent(message)}`, '_blank');
+        closeModal();
+    }
+</script>
+
+</body>
+</html>
